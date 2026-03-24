@@ -59,13 +59,78 @@ All 8 stories completed: `<promise>COMPLETE</promise>`
 
 ```
 ultrakill-site/
-├── index.html          # Site principal (single-file)
-├── README.md           # Este arquivo
-├── CLAUDE.md           # Especificação do sistema (Ralph Loop)
-├── AGENTS.md           # Learnings registrados por cada iteração
-├── prd.json            # User stories no formato Ralph
-├── progress.txt        # Log append-only das iterações
-└── .gitignore
+├── index.html                  # Site principal (single-file HTML + CSS + JS)
+├── prd.json                    # User stories com passes status
+├── progress.txt                # Log append-only das iterações (memória do Ralph)
+├── CLAUDE.md                   # Especificação do projeto (design system, convenções)
+├── AGENTS.md                   # Learnings por iteração (append-only)
+├── README.md                   # Este arquivo
+├── .gitignore
+├── assets/
+│   ├── preview.png             # Screenshot composto de todas as seções
+│   └── preview-hero.png        # Screenshot do hero
+└── scripts/
+    └── ralph/
+        ├── ralph.sh            # ← O loop autônomo (execute este para rodar o Ralph)
+        └── CLAUDE.md           # Prompt injetado em cada iteração do Claude Code
+```
+
+---
+
+## 🤖 Ralph Loop — Como usar
+
+O script `scripts/ralph/ralph.sh` implementa o loop autônomo do [Ralph](https://github.com/snarktank/ralph). Cada iteração spawna uma instância nova do Claude Code ou Amp com contexto limpo, implementa uma user story do `prd.json`, commita e repete até tudo estar completo.
+
+### Pré-requisitos
+
+```bash
+# Claude Code CLI
+npm install -g @anthropic-ai/claude-code
+
+# jq (para parsear prd.json)
+brew install jq        # macOS
+sudo apt install jq    # Ubuntu/Debian
+```
+
+### Executando
+
+```bash
+# Claude Code — 10 iterações (padrão)
+./scripts/ralph/ralph.sh
+
+# Claude Code — número customizado de iterações
+./scripts/ralph/ralph.sh --tool claude 5
+
+# Amp
+./scripts/ralph/ralph.sh --tool amp 10
+```
+
+### Debug
+
+```bash
+# Ver quais stories estão pendentes
+cat prd.json | jq '.userStories[] | {id, title, passes}'
+
+# Ver learnings das iterações anteriores
+cat progress.txt
+
+# Ver histórico de commits do Ralph
+git log --oneline
+```
+
+### Como o loop funciona
+
+```
+ralph.sh
+  └── para cada iteração:
+        1. Lê prd.json → pega a story com passes=false e menor priority
+        2. Injeta scripts/ralph/CLAUDE.md no Claude Code / Amp
+        3. Agente implementa a story em index.html
+        4. Agente seta passes=true no prd.json
+        5. Agente appenda em progress.txt e AGENTS.md
+        6. ralph.sh commita as mudanças via git
+        7. ralph.sh checa prd.json — se passes=false restantes: próxima iteração
+        8. Se tudo passes=true → exibe <promise>COMPLETE</promise> e para
 ```
 
 ---

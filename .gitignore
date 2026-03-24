@@ -24,3 +24,7 @@ package-lock.json
 # Temp
 *.tmp
 *.bak
+
+# Ralph Loop state
+scripts/ralph/.last-branch
+archive/
