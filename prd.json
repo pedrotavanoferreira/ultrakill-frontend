@@ -1,0 +1,159 @@
+{
+  "projectName": "ULTRAKILL Fan Site",
+  "branchName": "ultrakill-fan-site",
+  "description": "Fan tribute site for ULTRAKILL — a fast-paced retro FPS by New Blood Interactive. Single-file HTML with embedded CSS and JS. Brutalista / Retro-Industrial aesthetic matching the game's visual identity.",
+  "techStack": ["HTML", "CSS", "Vanilla JS"],
+  "designDirection": "Brutalista / Retro-Industrial — CRT scanlines, blood-red palette, glitch effects, Bebas Neue + Share Tech Mono typography",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Foundations: CSS variables, scanlines, grid background",
+      "priority": 1,
+      "passes": true,
+      "description": "As a visitor, I want to immediately feel the oppressive atmosphere of ULTRAKILL when the page loads.",
+      "acceptanceCriteria": [
+        "CSS custom properties defined for full color palette (red, blood, white, dark, gold, cyan)",
+        "CRT scanlines overlay via body::before pseudo-element",
+        "Noise texture overlay via body::after with SVG data URI",
+        "Crosshair cursor set on body",
+        "Google Fonts imported: Bebas Neue, Share Tech Mono, Rajdhani",
+        "Background color matches --darker (#070504)"
+      ],
+      "completedAt": "Iteration 1"
+    },
+    {
+      "id": "US-002",
+      "title": "Navigation system with rank display",
+      "priority": 2,
+      "passes": true,
+      "description": "As a visitor, I want a fixed navigation bar that feels like a HUD element from the game.",
+      "acceptanceCriteria": [
+        "Fixed nav with ULTRAKILL logo on left",
+        "Navigation links: Lore, Arsenal, Hell, Style",
+        "P-RANK display on right with gold color and flicker animation",
+        "Underline hover effect on nav links",
+        "Nav fades to transparent at bottom edge",
+        "Border color intensifies on scroll"
+      ],
+      "completedAt": "Iteration 2"
+    },
+    {
+      "id": "US-003",
+      "title": "Hero section with title, tagline, stats, blood drips",
+      "priority": 3,
+      "passes": true,
+      "description": "As a visitor, I want the hero section to immediately communicate what ULTRAKILL is about with maximum visual impact.",
+      "acceptanceCriteria": [
+        "Giant ULTRAKILL title with glitch animation and CSS text-shadow depth effect",
+        "Tagline: MANKIND IS DEAD. BLOOD IS FUEL. HELL IS FULL.",
+        "Two CTA buttons: GET ON STEAM and ENTER HELL",
+        "Four stats: 98% Steam Rating, 100K+ Reviews, 9 Layers, P Rank",
+        "Animated blood drip elements across top of hero",
+        "Red grid background with upward drift animation",
+        "Radial gradient atmospheric lighting",
+        "Fade-slide-up animation on all hero elements with staggered delays"
+      ],
+      "completedAt": "Iteration 3"
+    },
+    {
+      "id": "US-004",
+      "title": "Lore / About section with V1 diagram",
+      "priority": 4,
+      "passes": true,
+      "description": "As a visitor, I want to understand the game's story and setting.",
+      "acceptanceCriteria": [
+        "Two-column layout: text left, diagram right",
+        "Lore text covering: V1 machine, blood fuel mechanic, Hell setting, Dante reference",
+        "V1 identifier diagram with concentric pulsing rings",
+        "Section label pattern with decorative line",
+        "Scroll-reveal animation on entry",
+        "Responsive: single column on mobile"
+      ],
+      "completedAt": "Iteration 4"
+    },
+    {
+      "id": "US-005",
+      "title": "Weapons arsenal grid with variant indicators",
+      "priority": 5,
+      "passes": true,
+      "description": "As a visitor, I want to browse ULTRAKILL's weapons and understand their unique mechanics.",
+      "acceptanceCriteria": [
+        "Six weapon cards: Revolver, Shotgun, Nailgun, Railcannon, Rocket Launcher, Fists",
+        "Each card shows: icon, name, type label, description, variant color dots",
+        "Hover state: top-bar scanner reveal, background glow, card lift",
+        "Variant dots use blue/green/red colors matching game's alt-fire system",
+        "Auto-fill grid responsive layout",
+        "Scroll-reveal on grid entry"
+      ],
+      "completedAt": "Iteration 5"
+    },
+    {
+      "id": "US-006",
+      "title": "Layers of Hell interactive list",
+      "priority": 6,
+      "passes": true,
+      "description": "As a visitor, I want to see all 9 layers of Hell from the game with their completion status.",
+      "acceptanceCriteria": [
+        "Numbered list: Prelude (0) through Treachery (9)",
+        "Each row shows: number, layer name, subtitle (Dante reference), status badge",
+        "Status badges: COMPLETE (gold) and PARTIAL/COMING SOON (grey)",
+        "Hover state: red left border reveal, padding indent animation, number glow",
+        "Layer 8 (Fraud) marked as partial (in development)",
+        "Layer 9 (Treachery) marked as coming soon",
+        "Scroll-reveal on list entry"
+      ],
+      "completedAt": "Iteration 6"
+    },
+    {
+      "id": "US-007",
+      "title": "Style rank meter animated D through P",
+      "priority": 7,
+      "passes": true,
+      "description": "As a visitor, I want to see and understand ULTRAKILL's style ranking system.",
+      "acceptanceCriteria": [
+        "Nine rank rows: D, C, B, A, S, SS, SSS, U, P",
+        "Each row: rank letter, animated progress bar, description, tier label",
+        "Each rank has unique color (grey → white → blue → green → gold → orange → red → pink → white)",
+        "P rank bar has rainbow gradient with hue-rotate animation",
+        "Hover shimmer sweep effect on rows",
+        "Bars animate from 0% on scroll into view via IntersectionObserver",
+        "Rank letter glows on hover"
+      ],
+      "completedAt": "Iteration 7"
+    },
+    {
+      "id": "US-008",
+      "title": "Animations, glitch effects, blood cursor trail",
+      "priority": 8,
+      "passes": true,
+      "description": "As a visitor, I want interactive details that make the site feel alive and visceral.",
+      "acceptanceCriteria": [
+        "CSS glitch animation on ULTRAKILL title (::before red, ::after cyan, 8s cycle)",
+        "Blood cursor trail: 12 red dots following mouse with lerp smoothing",
+        "Scroll-reveal IntersectionObserver for all .reveal elements",
+        "Hero title click triggers manual skew glitch sequence",
+        "Nav border intensifies on scroll past 80px",
+        "Layer items get box-shadow on hover",
+        "All animations respect prefers-reduced-motion if added later"
+      ],
+      "completedAt": "Iteration 8"
+    },
+    {
+      "id": "US-009",
+      "title": "Footer and PRD tracker meta widget",
+      "priority": 9,
+      "passes": true,
+      "description": "As a visitor and developer, I want a footer with credits and a visible Ralph Loop progress tracker.",
+      "acceptanceCriteria": [
+        "Footer with large ULTRAKILL logo, tagline, credits",
+        "Credits link to Hakita Twitter, New Blood website, Steam page",
+        "Ralph Loop meta comment in footer showing iteration completion",
+        "Fixed PRD tracker widget bottom-right showing all 8 stories with checkmarks",
+        "PRD tracker shows <promise>COMPLETE</promise> status",
+        "Tracker fades on hover to avoid blocking content",
+        "Dividers between all major sections"
+      ],
+      "completedAt": "Iteration 8"
+    }
+  ]
+}

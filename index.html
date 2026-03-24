@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRAKILL — MANKIND IS DEAD. BLOOD IS FUEL. HELL IS FULL.</title>
+<style>
+  /* ===== RALPH ITERATION 1: FOUNDATIONS ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+  :root {
+    --red:        #C1121F;
+    --red-hot:    #FF2233;
+    --red-dark:   #7A0000;
+    --blood:      #8B0000;
+    --white:      #E8E0D5;
+    --off-white:  #B0A898;
+    --grey:       #3A3530;
+    --dark:       #0D0B08;
+    --darker:     #070504;
+    --gold:       #D4A017;
+    --gold-dim:   #7A5C0A;
+    --cyan:       #00FFFF;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-mono:    'Share Tech Mono', monospace;
+    --font-body:    'Rajdhani', sans-serif;
+    --glow-red: 0 0 8px #C1121F88, 0 0 24px #C1121F44;
+    --glow-gold: 0 0 8px #D4A01788, 0 0 24px #D4A01744;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ===== RALPH ITERATION 2: SCANLINES + NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    mix-blend-mode: overlay;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+  }
+
+  /* ===== RALPH ITERATION 3: NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    background: linear-gradient(to bottom, rgba(7,5,4,0.98), rgba(7,5,4,0));
+    border-bottom: 1px solid rgba(193,18,31,0.3);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    color: var(--red-hot);
+    text-shadow: var(--glow-red);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--white); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--off-white);
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s, text-shadow 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--red-hot);
+    transition: width 0.25s;
+    box-shadow: var(--glow-red);
+  }
+
+  .nav-links a:hover { color: var(--red-hot); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-rank {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-shadow: var(--glow-gold);
+    animation: rankFlicker 6s infinite;
+  }
+
+  @keyframes rankFlicker {
+    0%, 97%, 100% { opacity: 1; }
+    98% { opacity: 0.3; }
+    99% { opacity: 1; }
+    99.5% { opacity: 0.5; }
+  }
+
+  /* ===== RALPH ITERATION 4: HERO ===== */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 20px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(122,0,0,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 80% at 50% 80%, rgba(193,18,31,0.1) 0%, transparent 60%),
+      linear-gradient(to bottom, #0D0B08 0%, #120808 50%, #0D0B08 100%);
+  }
+
+  /* Grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(193,18,31,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(193,18,31,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);
+    animation: gridDrift 20s linear infinite;
+  }
+
+  @keyframes gridDrift {
+    from { background-position: 0 0; }
+    to   { background-position: 0 60px; }
+  }
+
+  /* Blood drip decorations */
+  .drip {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red-hot), var(--blood), transparent);
+    animation: drip linear infinite;
+    opacity: 0;
+    border-radius: 0 0 2px 2px;
+    box-shadow: 0 0 4px var(--red-hot);
+  }
+
+  .drip::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--blood);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--red-hot);
+  }
+
+  @keyframes drip {
+    0%  { opacity: 0; height: 0; transform: translateY(-20px); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100%{ opacity: 0; height: 120px; transform: translateY(100px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeSlideUp 1s ease both;
+    animation-delay: 0.2s;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 15vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-shadow:
+      0 0 30px rgba(193,18,31,0.6),
+      0 0 80px rgba(193,18,31,0.2),
+      4px 4px 0 var(--red-dark),
+      8px 8px 0 rgba(122,0,0,0.4);
+    animation: fadeSlideUp 1s ease both;
+    animation-delay: 0.4s;
+    position: relative;
+  }
+
+  .hero-title::before {
+    content: attr(data-text);
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    color: var(--red-dark);
+    z-index: -1;
+    filter: blur(1px);
+  }
+
+  .hero-tagline {
+    font-family: var(--font-mono);
+    font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+    letter-spacing: 0.3em;
+    color: var(--off-white);
+    text-transform: uppercase;
+    margin-top: 20px;
+    animation: fadeSlideUp 1s ease both;
+    animation-delay: 0.6s;
+  }
+
+  .hero-tagline span { color: var(--red-hot); }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 40px;
+    animation: fadeSlideUp 1s ease both;
+    animation-delay: 0.9s;
+  }
+
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--red-hot);
+    box-shadow: var(--glow-red), 0 4px 20px rgba(193,18,31,0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--off-white);
+    border: 1px solid rgba(176,168,152,0.3);
+  }
+  .btn-secondary:hover {
+    border-color: var(--red);
+    color: var(--red-hot);
+    box-shadow: var(--glow-red);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    animation: fadeSlideUp 1s ease both;
+    animation-delay: 1.2s;
+    z-index: 2;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    color: var(--red-hot);
+    text-shadow: var(--glow-red);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--off-white);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ===== RALPH ITERATION 5: SECTION STYLES ===== */
+  section {
+    position: relative;
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+    box-shadow: var(--glow-red);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--red), var(--red-dark), transparent);
+    margin: 0;
+    box-shadow: 0 0 8px rgba(193,18,31,0.3);
+  }
+
+  /* ===== RALPH ITERATION 6: ABOUT / LORE ===== */
+  #lore {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  #lore .lore-text p {
+    font-size: 1.05rem;
+    color: var(--off-white);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  #lore .lore-text p strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  #lore .lore-text p em {
+    color: var(--red-hot);
+    font-style: normal;
+  }
+
+  .v1-diagram {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .v1-core {
+    width: 200px;
+    height: 200px;
+    position: relative;
+  }
+
+  .v1-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(193,18,31,0.4);
+    animation: ringPulse 3s ease-in-out infinite;
+  }
+
+  .v1-ring:nth-child(2) {
+    inset: -20px;
+    border-color: rgba(193,18,31,0.2);
+    animation-delay: 0.5s;
+    animation-duration: 4s;
+  }
+
+  .v1-ring:nth-child(3) {
+    inset: -45px;
+    border-color: rgba(193,18,31,0.1);
+    animation-delay: 1s;
+    animation-duration: 5s;
+  }
+
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+
+  .v1-inner {
+    position: absolute;
+    inset: 20px;
+    background:
+      radial-gradient(ellipse at center, rgba(193,18,31,0.3) 0%, transparent 70%),
+      linear-gradient(135deg, rgba(30,20,15,0.9), rgba(13,8,5,0.95));
+    border-radius: 50%;
+    border: 1px solid rgba(193,18,31,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: var(--red-hot);
+    text-shadow: var(--glow-red);
+    box-shadow: 0 0 30px rgba(193,18,31,0.3) inset, 0 0 20px rgba(193,18,31,0.4);
+  }
+
+  .v1-stat-labels {
+    position: absolute;
+    inset: -80px;
+    pointer-events: none;
+  }
+
+  .v1-stat-label {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--off-white);
+    white-space: nowrap;
+  }
+
+  .v1-stat-label::before {
+    content: '';
+    position: absolute;
+    background: var(--red);
+    box-shadow: var(--glow-red);
+  }
+
+  /* ===== RALPH ITERATION 7: WEAPONS ===== */
+  #weapons {
+    padding: 100px 40px;
+  }
+
+  .weapons-full {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .weapons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .weapon-card {
+    background: rgba(13,11,8,0.8);
+    border: 1px solid rgba(58,53,48,0.5);
+    padding: 28px 24px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s;
+    overflow: hidden;
+  }
+
+  .weapon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+    box-shadow: var(--glow-red);
+  }
+
+  .weapon-card:hover::before { transform: scaleX(1); }
+
+  .weapon-card:hover {
+    background: rgba(30,15,10,0.9);
+    border-color: rgba(193,18,31,0.4);
+    transform: translateY(-3px);
+  }
+
+  .weapon-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(193,18,31,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .weapon-card:hover::after { opacity: 1; }
+
+  .weapon-icon {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 0 6px rgba(193,18,31,0.4));
+  }
+
+  .weapon-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .weapon-type {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .weapon-desc {
+    font-size: 0.88rem;
+    color: var(--off-white);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .weapon-variants {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .variant-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  .variant-dot.blue  { color: #4499FF; background: #4499FF44; box-shadow: 0 0 4px #4499FF88; }
+  .variant-dot.green { color: #44FF88; background: #44FF8844; box-shadow: 0 0 4px #44FF8888; }
+  .variant-dot.red   { color: var(--red-hot); background: rgba(193,18,31,0.3); box-shadow: var(--glow-red); }
+
+  /* ===== RALPH ITERATION 8: LAYERS OF HELL ===== */
+  #layers {
+    padding: 100px 40px;
+    background:
+      linear-gradient(to bottom, transparent 0%, rgba(7,5,4,0.5) 50%, transparent 100%);
+  }
+
+  .layers-full {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .layers-list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    counter-reset: layer;
+  }
+
+  .layer-item {
+    counter-increment: layer;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 28px;
+    background: rgba(13,11,8,0.6);
+    border: 1px solid rgba(58,53,48,0.3);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .layer-item:hover {
+    border-left-color: var(--red);
+    background: rgba(25,12,8,0.8);
+    padding-left: 40px;
+  }
+
+  .layer-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    color: rgba(193,18,31,0.25);
+    text-align: center;
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+
+  .layer-item:hover .layer-num {
+    color: var(--red);
+    text-shadow: var(--glow-red);
+  }
+
+  .layer-info { }
+
+  .layer-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .layer-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--off-white);
+    text-transform: uppercase;
+  }
+
+  .layer-badge {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    padding: 4px 12px;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+
+  .badge-complete {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+    background: rgba(212,160,23,0.08);
+  }
+
+  .badge-partial {
+    color: var(--off-white);
+    border-color: rgba(176,168,152,0.3);
+    background: rgba(176,168,152,0.05);
+  }
+
+  /* ===== RALPH ITERATION 9: STYLE METER ===== */
+  #style {
+    padding: 100px 40px;
+  }
+
+  .style-full {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .style-meter-display {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rank-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 24px;
+    background: rgba(13,11,8,0.5);
+    border: 1px solid rgba(58,53,48,0.2);
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rank-row:hover {
+    border-color: rgba(193,18,31,0.3);
+    background: rgba(20,10,7,0.7);
+  }
+
+  .rank-row::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(90deg, transparent, rgba(193,18,31,0.06), transparent);
+    transition: left 0.5s;
+  }
+
+  .rank-row:hover::after { left: 100%; }
+
+  .rank-letter {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    line-height: 1;
+    text-align: center;
+    transition: text-shadow 0.2s;
+  }
+
+  .rank-row:hover .rank-letter { text-shadow: 0 0 15px currentColor; }
+
+  .rank-D .rank-letter { color: #888; }
+  .rank-C .rank-letter { color: #aaa; }
+  .rank-B .rank-letter { color: #89CFF0; }
+  .rank-A .rank-letter { color: #44FF88; }
+  .rank-S .rank-letter { color: #FFD700; }
+  .rank-SS .rank-letter { color: #FF8C00; font-size: 2.4rem; }
+  .rank-SSS .rank-letter { color: #FF4400; font-size: 2rem; }
+  .rank-U .rank-letter { color: #FF00CC; }
+  .rank-P .rank-letter { color: var(--white); font-size: 3rem; text-shadow: 0 0 15px rgba(255,255,255,0.8) !important; }
+
+  .rank-bar-wrap {
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .rank-bar {
+    height: 100%;
+    border-radius: 0;
+    transition: width 1.2s cubic-bezier(.16,1,.3,1);
+    width: 0;
+  }
+
+  .rank-D .rank-bar { background: #888; width: 5%; }
+  .rank-C .rank-bar { background: #aaa; width: 12%; }
+  .rank-B .rank-bar { background: #89CFF0; width: 28%; }
+  .rank-A .rank-bar { background: #44FF88; width: 45%; }
+  .rank-S .rank-bar { background: #FFD700; width: 62%; }
+  .rank-SS .rank-bar { background: #FF8C00; width: 75%; }
+  .rank-SSS .rank-bar { background: #FF4400; width: 88%; }
+  .rank-U .rank-bar { background: #FF00CC; width: 94%; }
+  .rank-P .rank-bar { background: linear-gradient(90deg, #FF2233, #FFD700, #FF00CC, #00FFFF, var(--white)); width: 100%; animation: rainbowShift 2s linear infinite; }
+
+  @keyframes rainbowShift {
+    from { filter: hue-rotate(0deg); }
+    to   { filter: hue-rotate(360deg); }
+  }
+
+  .rank-desc {
+    font-size: 0.9rem;
+    color: var(--off-white);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .rank-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: right;
+    color: var(--grey);
+  }
+
+  /* ===== RALPH ITERATION 10: FOOTER ===== */
+  footer {
+    border-top: 1px solid rgba(193,18,31,0.2);
+    padding: 40px;
+    text-align: center;
+    background: rgba(7,5,4,0.9);
+    position: relative;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 0.1em;
+    color: var(--red-hot);
+    text-shadow: var(--glow-red);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--off-white);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: rgba(176,168,152,0.4);
+    letter-spacing: 0.1em;
+    line-height: 2;
+  }
+
+  .footer-meta a {
+    color: rgba(193,18,31,0.6);
+    text-decoration: none;
+  }
+  .footer-meta a:hover { color: var(--red-hot); }
+
+  /* ===== RALPH ITERATION 11: ANIMATIONS ===== */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Glitch animation for title */
+  .glitch {
+    position: relative;
+    animation: glitchShake 8s infinite;
+  }
+
+  @keyframes glitchShake {
+    0%, 95%, 100% { transform: none; }
+    96% { transform: translate(-2px, 1px) skew(-0.5deg); }
+    97% { transform: translate(2px, -1px) skew(0.5deg); }
+    98% { transform: translate(-1px, 0); }
+    99% { transform: none; }
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    color: var(--red-hot);
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    animation: glitchBefore 8s infinite;
+  }
+
+  .glitch::after {
+    color: var(--cyan);
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    animation: glitchAfter 8s infinite;
+  }
+
+  @keyframes glitchBefore {
+    0%, 94%, 100% { transform: none; opacity: 0; }
+    95% { transform: translate(-3px, 0); opacity: 0.8; }
+    96% { transform: translate(3px, 0); opacity: 0.8; }
+    97% { transform: none; opacity: 0; }
+  }
+
+  @keyframes glitchAfter {
+    0%, 94%, 100% { transform: none; opacity: 0; }
+    95.5% { transform: translate(3px, 0); opacity: 0.6; }
+    96.5% { transform: translate(-3px, 0); opacity: 0.6; }
+    97.5% { transform: none; opacity: 0; }
+  }
+
+  /* ===== PRD PROGRESS TRACKER (META: Ralph Loop Display) ===== */
+  #prd-tracker {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 600;
+    background: rgba(7,5,4,0.95);
+    border: 1px solid rgba(193,18,31,0.3);
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--off-white);
+    min-width: 200px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    transition: opacity 0.3s;
+  }
+
+  #prd-tracker:hover { opacity: 0.3; }
+
+  .prd-title {
+    color: var(--red);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-size: 0.55rem;
+    border-bottom: 1px solid rgba(193,18,31,0.2);
+    padding-bottom: 6px;
+  }
+
+  .prd-story {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    letter-spacing: 0.05em;
+  }
+
+  .prd-check {
+    width: 10px;
+    height: 10px;
+    border: 1px solid rgba(193,18,31,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .prd-check.done {
+    background: rgba(193,18,31,0.3);
+    border-color: var(--red);
+    color: var(--red-hot);
+  }
+
+  .prd-complete {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(193,18,31,0.2);
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 0.15em;
+    font-size: 0.55rem;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+
+    #lore {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hero-stats { gap: 30px; flex-wrap: wrap; }
+
+    section { padding: 60px 20px; }
+    #weapons, #layers, #style { padding: 60px 20px; }
+
+    .layer-item {
+      grid-template-columns: 50px 1fr;
+      gap: 16px;
+    }
+
+    .layer-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PRD Tracker (meta: Ralph Loop progress display) -->
+<div id="prd-tracker">
+  <div class="prd-title">// RALPH.LOOP — PRD.STATUS</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 1: Hero + foundations</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 2: Navigation system</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 3: Lore / About section</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 4: Weapons showcase</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 5: Layers of Hell</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 6: Style rank meter</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 7: Animations + polish</div>
+  <div class="prd-story"><div class="prd-check done">✓</div>STORY 8: Footer + meta</div>
+  <div class="prd-complete">&lt;promise&gt;COMPLETE&lt;/promise&gt;</div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-logo" href="#hero">ULTRA<span>KILL</span></a>
+  <ul class="nav-links">
+    <li><a href="#lore">Lore</a></li>
+    <li><a href="#weapons">Arsenal</a></li>
+    <li><a href="#layers">Hell</a></li>
+    <li><a href="#style">Style</a></li>
+  </ul>
+  <div class="nav-rank">P-RANK</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Blood drip elements -->
+  <div class="drip" style="left:8%;animation-duration:4s;animation-delay:0s;"></div>
+  <div class="drip" style="left:15%;animation-duration:5s;animation-delay:1.5s;"></div>
+  <div class="drip" style="left:30%;animation-duration:3.5s;animation-delay:0.8s;"></div>
+  <div class="drip" style="left:55%;animation-duration:6s;animation-delay:2.2s;"></div>
+  <div class="drip" style="left:72%;animation-duration:4.5s;animation-delay:0.3s;"></div>
+  <div class="drip" style="left:88%;animation-duration:5.5s;animation-delay:1.1s;"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">// NEW BLOOD INTERACTIVE — V1 COMBAT UNIT ONLINE</div>
+    <h1 class="hero-title glitch" data-text="ULTRAKILL">ULTRAKILL</h1>
+    <p class="hero-tagline">
+      <span>MANKIND IS DEAD.</span> &nbsp;BLOOD IS FUEL.&nbsp; <span>HELL IS FULL.</span>
+    </p>
+    <div class="hero-buttons">
+      <a href="https://store.steampowered.com/app/1229490/ULTRAKILL/" target="_blank" rel="noopener" class="btn btn-primary">GET ON STEAM</a>
+      <a href="#lore" class="btn btn-secondary">ENTER HELL</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value">98%</div>
+      <div class="stat-label">Steam Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">100K+</div>
+      <div class="stat-label">Reviews</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">9</div>
+      <div class="stat-label">Layers of Hell</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">P</div>
+      <div class="stat-label">Max Rank</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LORE -->
+<section id="lore" class="reveal">
+  <div class="lore-text">
+    <div class="section-label">Story</div>
+    <h2 class="section-title">MANKIND<br>IS DEAD</h2>
+    <p>
+      You are <strong>V1</strong> — a Supreme Machine, a blood-fueled war engine left to wander a lifeless Earth.
+      Humanity has gone extinct. The surface is dry. <em>There is no blood left.</em>
+    </p>
+    <p>
+      But Hell is <strong>full</strong>. Demons. Tormented souls. Rivers of crimson. V1 descends into
+      Dante's nine layers seeking the only fuel it needs to survive — absorbing blood directly
+      through its armor plating by slaughtering everything in its path.
+    </p>
+    <p>
+      Set in a <strong>post-apocalyptic, futuristic rendition of Hell</strong> drawn from Dante Alighieri's
+      <em>Divine Comedy</em>, ULTRAKILL's world merges occult mythology, alchemy, and the wreckage
+      of a civilization that built machines to wage its final war.
+    </p>
+    <p>
+      Developed by <strong>Arsi "Hakita" Patala</strong> and published by <strong>New Blood Interactive</strong>,
+      ULTRAKILL holds a <em>98% positive rating</em> on Steam with over 100,000 reviews.
+    </p>
+  </div>
+
+  <div class="v1-diagram">
+    <div class="v1-core">
+      <div class="v1-ring"></div>
+      <div class="v1-ring"></div>
+      <div class="v1-ring"></div>
+      <div class="v1-inner">V1</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WEAPONS -->
+<div id="weapons">
+  <div class="weapons-full">
+    <div class="reveal">
+      <div class="section-label">Arsenal</div>
+      <h2 class="section-title">WEAPONS</h2>
+    </div>
+    <div class="weapons-grid reveal">
+
+      <div class="weapon-card">
+        <span class="weapon-icon">🔫</span>
+        <div class="weapon-name">REVOLVER</div>
+        <div class="weapon-type">// MARKSMAN CLASS</div>
+        <div class="weapon-desc">Precision sidearm. Coin trick deflects bullets back at enemies. Three variants: Piercer, Marksman, and Sharpshooter. Each rewrites how you think about aim.</div>
+        <div class="weapon-variants">
+          <div class="variant-dot blue" title="Piercer Revolver"></div>
+          <div class="variant-dot green" title="Marksman Revolver"></div>
+          <div class="variant-dot red" title="Sharpshooter Revolver"></div>
+        </div>
+      </div>
+
+      <div class="weapon-card">
+        <span class="weapon-icon">💥</span>
+        <div class="weapon-name">SHOTGUN</div>
+        <div class="weapon-type">// CORE EJECT CLASS</div>
+        <div class="weapon-desc">Fires explosive cores. Core Eject variant launches an unstable charge that detonates when shot. Pump charge for a devastating blast that shreds close-range mobs.</div>
+        <div class="weapon-variants">
+          <div class="variant-dot blue" title="Core Eject Shotgun"></div>
+          <div class="variant-dot green" title="Pump Charge Shotgun"></div>
+          <div class="variant-dot red" title="Sawed-On Shotgun"></div>
+        </div>
+      </div>
+
+      <div class="weapon-card">
+        <span class="weapon-icon">⚡</span>
+        <div class="weapon-name">NAILGUN</div>
+        <div class="weapon-type">// RAPID FIRE CLASS</div>
+        <div class="weapon-desc">Fires magnetized nails that track targets. Overheat fires a supercharged magnet spike. Alternate forms found in secrets completely change gameplay flow.</div>
+        <div class="weapon-variants">
+          <div class="variant-dot blue" title="Attractor Nailgun"></div>
+          <div class="variant-dot green" title="Overheat Nailgun"></div>
+          <div class="variant-dot red" title="Jumpstart Nailgun"></div>
+        </div>
+      </div>
+
+      <div class="weapon-card">
+        <span class="weapon-icon">🚀</span>
+        <div class="weapon-name">RAILCANNON</div>
+        <div class="weapon-type">// HEAVY CLASS</div>
+        <div class="weapon-desc">One-shots most enemies. Electric variant creates a chain lightning rail. The Malicious Railcannon fires a massive beam of destruction with cooldown management.</div>
+        <div class="weapon-variants">
+          <div class="variant-dot blue" title="Electric Railcannon"></div>
+          <div class="variant-dot green" title="Screwdriver Railcannon"></div>
+          <div class="variant-dot red" title="Malicious Railcannon"></div>
+        </div>
+      </div>
+
+      <div class="weapon-card">
+        <span class="weapon-icon">🔥</span>
+        <div class="weapon-name">ROCKET LAUNCHER</div>
+        <div class="weapon-type">// EXPLOSIVE CLASS</div>
+        <div class="weapon-desc">Rockets deal massive damage and can be frozen, redirected, or ridden for traversal. Freeze + punch combos and self-rocket-jumping define high-skill play.</div>
+        <div class="weapon-variants">
+          <div class="variant-dot blue" title="Freezeframe Rocket Launcher"></div>
+          <div class="variant-dot green" title="S.R.S. Cannon"></div>
+          <div class="variant-dot red" title="Firestarter Rocket Launcher"></div>
+        </div>
+      </div>
+
+      <div class="weapon-card">
+        <span class="weapon-icon">👊</span>
+        <div class="weapon-name">FISTS / ARMS</div>
+        <div class="weapon-type">// MELEE CLASS</div>
+        <div class="weapon-desc">Feedbacker arm parries projectiles back at enemies. Knuckleblaster explodes anything nearby. The Whiplash arm pulls V1 toward enemies or yanks foes close.</div>
+        <div class="weapon-variants">
+          <div class="variant-dot blue" title="Feedbacker"></div>
+          <div class="variant-dot green" title="Knuckleblaster"></div>
+          <div class="variant-dot red" title="Whiplash"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LAYERS OF HELL -->
+<div id="layers">
+  <div class="layers-full">
+    <div class="reveal">
+      <div class="section-label">Structure</div>
+      <h2 class="section-title">LAYERS<br>OF HELL</h2>
+    </div>
+
+    <div class="layers-list reveal">
+      <div class="layer-item">
+        <div class="layer-num">0</div>
+        <div class="layer-info">
+          <div class="layer-name">PRELUDE</div>
+          <div class="layer-subtitle">// Mouth of Hell — Industrial Mining Complex</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">1</div>
+        <div class="layer-info">
+          <div class="layer-name">LIMBO</div>
+          <div class="layer-subtitle">// ACT I — The Eternal Palace of Husks</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">2</div>
+        <div class="layer-info">
+          <div class="layer-name">LUST</div>
+          <div class="layer-subtitle">// ACT I — The Burning Shores of Fleshless Longing</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">3</div>
+        <div class="layer-info">
+          <div class="layer-name">GLUTTONY</div>
+          <div class="layer-subtitle">// ACT I — The Realm of Ceaseless Consumption</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">4</div>
+        <div class="layer-info">
+          <div class="layer-name">GREED</div>
+          <div class="layer-subtitle">// ACT II — The Vaults of Eternal Avarice</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">5</div>
+        <div class="layer-info">
+          <div class="layer-name">WRATH</div>
+          <div class="layer-subtitle">// ACT II — The Sea of Phlegyas</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">6</div>
+        <div class="layer-info">
+          <div class="layer-name">HERESY</div>
+          <div class="layer-subtitle">// ACT II — The City of Dis</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">7</div>
+        <div class="layer-info">
+          <div class="layer-name">VIOLENCE</div>
+          <div class="layer-subtitle">// ACT II — The River of Blood</div>
+        </div>
+        <div class="layer-badge badge-complete">COMPLETE</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">8</div>
+        <div class="layer-info">
+          <div class="layer-name">FRAUD</div>
+          <div class="layer-subtitle">// ACT III — The Malebolge — IN DEVELOPMENT</div>
+        </div>
+        <div class="layer-badge badge-partial">PARTIAL</div>
+      </div>
+
+      <div class="layer-item">
+        <div class="layer-num">9</div>
+        <div class="layer-info">
+          <div class="layer-name">TREACHERY</div>
+          <div class="layer-subtitle">// ACT III — The Frozen Lake of Cocytus — UNRELEASED</div>
+        </div>
+        <div class="layer-badge badge-partial">COMING SOON</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STYLE METER -->
+<div id="style">
+  <div class="style-full">
+    <div class="reveal">
+      <div class="section-label">Mechanics</div>
+      <h2 class="section-title">STYLE<br>SYSTEM</h2>
+      <p style="color:var(--off-white);font-size:1rem;max-width:600px;line-height:1.8;font-weight:300;">
+        Your performance is judged in real-time. Vary your weapons, stay airborne, parry attacks,
+        chain kills — build the meter. Let it drop and you drop with it.
+        Reach <strong style="color:var(--white)">P-rank</strong> across all three categories without dying for perfection.
+      </p>
+    </div>
+
+    <div class="style-meter-display reveal">
+      <div class="rank-row rank-D">
+        <div class="rank-letter">D</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">DISMAL — Standing still, single weapon, no movement. The machine does not feed.</div>
+        </div>
+        <div class="rank-tag">THRESHOLD<br>0 PTS</div>
+      </div>
+      <div class="rank-row rank-C">
+        <div class="rank-letter">C</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">CRUEL — Basic combat. Kills registering. Movement beginning to develop.</div>
+        </div>
+        <div class="rank-tag">ENTRY<br>LEVEL</div>
+      </div>
+      <div class="rank-row rank-B">
+        <div class="rank-letter">B</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">BRUTAL — Weapon variety detected. Aerial combat. Parries attempted. The machine learns.</div>
+        </div>
+        <div class="rank-tag">STANDARD</div>
+      </div>
+      <div class="rank-row rank-A">
+        <div class="rank-letter">A</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">ANARCHIC — Fluid chain kills, dashes, slides. Environmental kills. Blood flows freely.</div>
+        </div>
+        <div class="rank-tag">SKILLED</div>
+      </div>
+      <div class="rank-row rank-S">
+        <div class="rank-letter">S</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">SUPREME — Mastery of combos, parries, and positioning. V1 becomes the weapon.</div>
+        </div>
+        <div class="rank-tag">MASTERY</div>
+      </div>
+      <div class="rank-row rank-SS">
+        <div class="rank-letter">SS</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">SUPERB — Nonstop destruction. Every tool used. Hell itself takes notice.</div>
+        </div>
+        <div class="rank-tag">ELITE</div>
+      </div>
+      <div class="rank-row rank-SSS">
+        <div class="rank-letter">SSS</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">SENSATIONAL — The meter burns at its peak. Enemies explode before fully spawning.</div>
+        </div>
+        <div class="rank-tag">LEGENDARY</div>
+      </div>
+      <div class="rank-row rank-U">
+        <div class="rank-letter">U</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">ULTRAKILL — Beyond rank. A state of pure violence. The machine transcends purpose.</div>
+        </div>
+        <div class="rank-tag">BEYOND</div>
+      </div>
+      <div class="rank-row rank-P">
+        <div class="rank-letter">P</div>
+        <div>
+          <div class="rank-bar-wrap"><div class="rank-bar"></div></div>
+          <div class="rank-desc" style="margin-top:8px">PERFECT — All categories S-ranked, zero deaths. The highest honor Hell can bestow.</div>
+        </div>
+        <div class="rank-tag">PERFECT</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">ULTRAKILL</span>
+  <p class="footer-tagline">MANKIND IS DEAD — BLOOD IS FUEL — HELL IS FULL</p>
+  <p class="footer-meta">
+    Developed by <a href="https://twitter.com/HakitaGame" target="_blank">Arsi "Hakita" Patala</a> &nbsp;·&nbsp;
+    Published by <a href="https://newblood.games" target="_blank">New Blood Interactive</a> &nbsp;·&nbsp;
+    Available on <a href="https://store.steampowered.com/app/1229490/ULTRAKILL/" target="_blank">Steam</a>
+    <br>
+    // SITE BUILT WITH RALPH LOOP — 8 ITERATIONS — ALL PRD STORIES COMPLETE<br>
+    // PROGRESS.TXT: hero ✓ nav ✓ lore ✓ weapons ✓ layers ✓ style ✓ animations ✓ footer ✓<br>
+    // &lt;promise&gt;COMPLETE&lt;/promise&gt;
+  </p>
+</footer>
+
+<script>
+// ===== RALPH ITERATION 7: SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(el => revealObs.observe(el));
+
+// ===== RANK BAR ANIMATION ON SCROLL =====
+const rankRows = document.querySelectorAll('.rank-row');
+const rankObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      // Bars already have correct widths via CSS, just trigger them
+      e.target.querySelector('.rank-bar').style.transition = 'width 1.4s cubic-bezier(.16,1,.3,1)';
+    }
+  });
+}, { threshold: 0.3 });
+rankRows.forEach(r => rankObs.observe(r));
+
+// ===== LAYER ITEM HOVER SOUNDS (visual only) =====
+document.querySelectorAll('.layer-item').forEach(item => {
+  item.addEventListener('mouseenter', () => {
+    item.style.boxShadow = '0 0 20px rgba(193,18,31,0.1)';
+  });
+  item.addEventListener('mouseleave', () => {
+    item.style.boxShadow = '';
+  });
+});
+
+// ===== BLOOD CURSOR TRAIL =====
+const trail = [];
+const maxTrail = 12;
+for (let i = 0; i < maxTrail; i++) {
+  const dot = document.createElement('div');
+  dot.style.cssText = `
+    position:fixed;pointer-events:none;z-index:9999;
+    width:4px;height:4px;border-radius:50%;
+    background:rgba(193,18,31,${0.6 - i * 0.04});
+    box-shadow:0 0 4px rgba(193,18,31,0.6);
+    transition:opacity 0.3s;
+    transform:translate(-50%,-50%);
+  `;
+  document.body.appendChild(dot);
+  trail.push({ el: dot, x: 0, y: 0 });
+}
+
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+function animateTrail() {
+  let x = mouseX, y = mouseY;
+  trail.forEach((dot, i) => {
+    const prev = i === 0 ? { x: mouseX, y: mouseY } : trail[i - 1];
+    dot.x += (prev.x - dot.x) * 0.35;
+    dot.y += (prev.y - dot.y) * 0.35;
+    dot.el.style.left = dot.x + 'px';
+    dot.el.style.top  = dot.y + 'px';
+    dot.el.style.opacity = 1 - i / maxTrail;
+    const scale = 1 - i * 0.07;
+    dot.el.style.transform = `translate(-50%,-50%) scale(${scale})`;
+  });
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// ===== HERO TITLE CLICK GLITCH =====
+const heroTitle = document.querySelector('.hero-title');
+heroTitle.addEventListener('click', () => {
+  heroTitle.style.animation = 'none';
+  heroTitle.style.transform = 'skew(-5deg)';
+  setTimeout(() => {
+    heroTitle.style.transform = 'skew(3deg)';
+    setTimeout(() => {
+      heroTitle.style.transform = '';
+      heroTitle.style.animation = '';
+    }, 80);
+  }, 60);
+});
+
+// ===== NAV SCROLL EFFECT =====
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.borderBottomColor = window.scrollY > 80
+    ? 'rgba(193,18,31,0.5)'
+    : 'rgba(193,18,31,0.3)';
+});
+</script>
+</body>
+</html>
